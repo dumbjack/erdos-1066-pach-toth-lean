@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos1066.erdos_1066.variants.pach_toth"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false,
+  "definition_names": [
+    "SimpleGraph.UnitDistancePlaneGraph",
+    "Erdos1066.g"
+  ]
+}

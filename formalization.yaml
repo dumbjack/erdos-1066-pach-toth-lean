@@ -1,0 +1,80 @@
+version: v0.4
+project:
+  name: 'Erdős Problem 1066: Pach–Tóth Upper Bound g(n) ≤ (5/16 + ε)n'
+  description: Lean 4 formalization of the Pach–Tóth (1996) upper bound g(n) ≤ (5/16
+    + ε)n for infinitely many n on the independence number of unit-distance coin graphs
+    (Erdős Problem 1066).
+  authors:
+  - 洪浩淼 (Hong Haomiao)
+  license: Apache-2.0
+  responsible_maintainers:
+  - 洪浩淼 (Hong Haomiao)
+classification:
+  arxiv:
+  - math.CO
+  - math.MG
+  msc2020:
+  - 05C69
+  - 52C10
+sources:
+- title: On the independence number of coin graphs
+  authors:
+  - János Pach
+  - Géza Tóth
+  location: Geombinatorics 6 (1996), 30–33 (http://www.cs.bme.hu/~geza/coin.pdf)
+  type: paper
+  relationship: formalizes
+  note: Proves the upper bound g(n) ≤ (5/16)n + O(1) via a 32-vertex periodic unit-disk
+    coin graph strip with independence number at most 10k + 1 on 32k vertices.
+- title: google-deepmind/formal-conjectures (FormalConjectures/ErdosProblems/1066.lean)
+  location: https://github.com/google-deepmind/formal-conjectures/blob/d6154d8a3a4fcf1d2befd8ec7baa11692d033e4a/FormalConjectures/ErdosProblems/1066.lean
+  type: other
+  relationship: adapts
+  note: 'Source of target statement(s): Erdos1066.erdos_1066.variants.pach_toth.'
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/d6154d8a3a4fcf1d2befd8ec7baa11692d033e4a/FormalConjectures/ErdosProblems/1066.lean
+  relationship: adapts
+  note: Adapted Erdos1066.erdos_1066.variants.pach_toth from upstream commit d6154d8a3a4fcf1d2befd8ec7baa11692d033e4a.
+- id: https://github.com/Varshavia/erdos1066-lower/blob/main/SCOPING.md
+  relationship: independent
+  note: Prior art disclosure. This external scoping note references an unregistered
+    Lean file open-math-agents/proofs/Erdos1066.erdos_1066.variants.pach_toth.lean.
+    The present formalization was written completely independently from scratch with
+    zero code reuse.
+status:
+  scope: Lean 4 formalization by Gemini Neon of Erdos1066.erdos_1066.variants.pach_toth
+    from google-deepmind/formal-conjectures (0 sorry in Solution.lean; Challenge.lean
+    intentionally retains the sorry placeholder for comparator statement verification).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+build:
+  lean_toolchain: leanprover/lean4:v4.36.0
+  mathlib_rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+  command: lake build Challenge Solution
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini Neon
+    framework: Lean 4 proof development
+    tool_setup: Lean 4, Mathlib and Lake
+  notes: Hong Haomiao directed the project, established the research selection criteria,
+    coordinated the AI-assisted workflow, and maintains the repository. Gemini Neon
+    generated and refined the Lean formalization and assisted with verification under
+    human direction.
+review:
+  status: agent-reviewed
+  notes: Mechanically checked via Lake build, standalone lean -o re-compilation, axiom
+    checks, and two-way upstream/pp.all alignment checks. No independent human review
+    of the mathematical proof is claimed.
+alignment:
+  namespace: Erdos1066
+  statements:
+  - name: erdos_1066.variants.pach_toth
+    status: exact
+    note: Exact match verified against FormalConjectures/ErdosProblems/1066.lean at
+      commit d6154d8a3a4fcf1d2befd8ec7baa11692d033e4a.
